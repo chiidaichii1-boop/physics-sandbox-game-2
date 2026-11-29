@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Crash Yard — a physics sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>CRASH YARD <small>a physics sandbox</small></h1>
+    <div id="hud">
+      <span>Score <b id="score">0</b></span>
+      <span>Tallest stack <b id="tower-height">0 m</b></span>
+      <span>Parts <b id="part-count">0</b></span>
+      <span>Balls in bucket <b id="bucket-count">0</b></span>
+      <span>Star <b id="star-status">Up</b></span>
+    </div>
+  </header>
+
+  <div id="toolbar"></div>
+  <p id="tool-hint">Drag parts around, fling them</p>
+
+  <div id="stage">
+    <canvas id="yard" width="1280" height="720"></canvas>
+    <div id="banner"></div>
+  </div>
+
+  <div id="goals">
+    <span><b>Goal 1:</b> knock the golden star off its perch (+100)</span>
+    <span><b>Goal 2:</b> build the tallest crate tower you can</span>
+    <span><b>Goal 3:</b> roll balls into the bucket on the platform</span>
+    <span>Keys: 1–8 tools · Space pause · R reset</span>
+  </div>
+
+  <div id="toolbar-actions" style="display:none">
+    <button id="btn-pause" class="action-btn">⏸ Pause</button>
+    <button id="btn-clear" class="action-btn">Clear yard</button>
+    <button id="btn-reset" class="action-btn">Reset scene</button>
+    <button id="btn-rain" class="action-btn">Rain balls</button>
+    <label>Gravity <input id="gravity" type="range" min="0.1" max="1.2" step="0.05" value="0.55"> <span id="gravity-label">0.55</span></label>
+    <label>Wind <input id="wind" type="range" min="-0.3" max="0.3" step="0.02" value="0"> <span id="wind-label">0.00</span></label>
+  </div>
+
+  <footer>Crash Yard — an original physics sandbox. No network, no libraries, just verlet particles and gravity.</footer>
+</div>
+
+<script src="physics.js"></script>
+<script src="shapes.js"></script>
+<script src="render.js"></script>
+<script src="tools.js"></script>
+<script src="game.js"></script>
+<script>
+  // Move the action controls into the visible toolbar once it exists.
+  window.addEventListener('DOMContentLoaded', () => {
+    const bar = document.getElementById('toolbar');
+    const actions = document.getElementById('toolbar-actions');
+    if (bar && actions) {
+      const sep = document.createElement('span');
+      sep.className = 'sep';
+      bar.appendChild(sep);
+      while (actions.firstChild) bar.appendChild(actions.firstChild);
+      actions.remove();
+    }
+  });
+</script>
+</body>
+</html>

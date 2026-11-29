@@ -1,0 +1,162 @@
+/* style.css — Crash Yard's yard-office look: dark panels, amber accents. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #14142b;
+  color: #f4f1ea;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 14px 20px;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 4px 0;
+  font-size: 30px;
+  letter-spacing: 1px;
+  color: #f2c14e;
+  text-shadow: 0 2px 0 #7a4a00;
+}
+
+h1 small {
+  font-size: 15px;
+  color: #c9c4f5;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+#hud {
+  display: flex;
+  gap: 18px;
+  font-size: 15px;
+  background: #22223b;
+  border: 1px solid #4a4e69;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+#hud b { color: #f2c14e; }
+
+#toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 10px 0;
+  background: #22223b;
+  border: 1px solid #4a4e69;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.tool-btn, .action-btn {
+  background: #3a3d5c;
+  color: #f4f1ea;
+  border: 1px solid #6c7086;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tool-btn:hover, .action-btn:hover { background: #4a4e69; }
+
+.tool-btn.active {
+  background: #f2c14e;
+  color: #22223b;
+  border-color: #ffd166;
+  font-weight: bold;
+}
+
+#toolbar .sep {
+  width: 1px;
+  height: 28px;
+  background: #4a4e69;
+  margin: 0 4px;
+}
+
+#toolbar label {
+  font-size: 13px;
+  color: #c9c4f5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#toolbar input[type="range"] { width: 90px; }
+
+#tool-hint {
+  font-size: 13px;
+  color: #c9c4f5;
+  margin: 0 0 8px;
+  min-height: 18px;
+}
+
+#stage {
+  position: relative;
+  border: 3px solid #4a4e69;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1d2b53;
+}
+
+#yard {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#banner {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: rgba(242, 193, 78, 0.95);
+  color: #22223b;
+  font-size: 34px;
+  font-weight: bold;
+  padding: 14px 28px;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+#banner.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#goals {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #c9c4f5;
+}
+
+#goals span b { color: #f2c14e; }
+
+footer {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #8a86b8;
+}
